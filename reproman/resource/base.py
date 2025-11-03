@@ -272,18 +272,6 @@ class ResourceManager(object):
 
         if not strict:
             config = self._filter_config(cls, config)
-
-        try:
-            instance = cls(**config)
-        except TypeError:
-            if strict:
-                # In strict mode, the exception may be due to an unknown
-                # backend paraemter. Call backend_check_parameters() to get a
-                # more meaningful ResourceError.
-                backend_check_parameters(cls, config)
-                # Never mind. The check didn't raise an exception, so this
-                # wasn't related to an unknown backend parameter.
-            raise
         return instance
 
     def _find_resources(self, resref, resref_type):
