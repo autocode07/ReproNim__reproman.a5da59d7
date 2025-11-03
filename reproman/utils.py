@@ -608,8 +608,6 @@ def get_tempfile_kwargs(tkwargs={}, prefix="", wrapped=None):
             ([prefix] if prefix else []) +
             ([''] if (on_windows or not wrapped)
                   else [wrapped.__name__]))
-
-    directory = os.environ.get('REPROMAN_TESTS_TEMPDIR')
     if directory and 'dir' not in tkwargs_:
         tkwargs_['dir'] = directory
 
